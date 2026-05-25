@@ -14,7 +14,7 @@ dltHub currently supports Python versions 3.10-3.13.
 
 ### Configuration of the Python environment
 
-In this documentation, we use `uv` (a modern package manager) to install Python versions, manage virtual environments, and manage project dependencies.
+This documentation uses `uv` (a modern package manager) to install Python versions, manage virtual environments, and manage project dependencies.
 To install `uv`, you can use `pip` or follow [the OS-specific installation instructions](https://docs.astral.sh/uv/getting-started/installation/).
 
 Once you have `uv` installed you can pick any Python version supported by it:
@@ -27,17 +27,17 @@ or use any Python version you have installed on your system.
 
 ### Virtual environment
 
-We recommend working within a [virtual environment](https://docs.python.org/3/library/venv.html) when creating Python projects.
-This way, all the dependencies for your current project will be isolated from packages in other projects. With `uv`, run:
+Working within a [virtual environment](https://docs.python.org/3/library/venv.html) is recommended when creating Python projects.
+This way, all the dependencies for your current project are isolated from packages in other projects. With `uv`, run:
 ```sh
 uv venv
 ```
-This will create a virtual environment in the `.venv` folder using the default system Python version.
+This creates a virtual environment in the `.venv` folder using the default system Python version.
 
 ```sh
 uv venv --python 3.13
 ```
-This will use `Python 3.13` for your virtual environment.
+This uses `Python 3.13` for your virtual environment.
 
 
 Activate the virtual environment using the instructions displayed by `uv`, i.e.:
@@ -46,31 +46,11 @@ Activate the virtual environment using the instructions displayed by `uv`, i.e.:
 source .venv/bin/activate
 ```
 
-## Quickstart
+:::tip
+For starting a brand-new project, see [Quick start](../introduction.md#quick-start) on the Introduction page — `uvx dlthub-start@latest` scaffolds a complete workspace in one command. The sections below cover adding `dlt[hub]` to an existing project, upgrading, and enabling workspace mode manually.
+:::
 
-### Start a new workspace (recommended)
-
-If you already have `uv` installed:
-
-```sh
-uvx dlthub-start@latest
-```
-
-If you don't have `uv` yet, either [install it first](#configuration-of-the-python-environment) or run via `pipx` — the CLI will offer to install `uv` for you before syncing dependencies:
-
-```sh
-pipx run dlthub-start
-```
-
-Either way, it prompts for a workspace name, scaffold, and which AI agents to wire up (Claude / Cursor / Codex), scaffolds a workspace with `.dlt/.workspace` already set, vendors the AI toolkits (`rest-api-pipeline`, `transformations`, `dlthub-platform`, `data-exploration`), and runs `uv sync` so `dlt[hub]` and all workspace dependencies are installed.
-
-For the recommended defaults non-interactively, pass a name explicitly:
-
-```sh
-uvx dlthub-start@latest my-workspace --yes
-```
-
-### Add dltHub to an existing project
+## Add dltHub to an existing project
 
 To install `dlt[hub]` into an existing project, activate its virtual environment and run:
 ```sh
@@ -78,11 +58,11 @@ uv pip install "dlt[hub]"
 ```
 This installs `dlt` plus two plugin packages pulled in by the `hub` extra:
 * `dlthub`—enables the **dlthub** command and features like AI toolkits and transformations
-* `dlthub-client`—enables access to the [managed dltHub Platform](../runtime/overview.md) (login, deploy, run, serve, ...)
+* `dlthub-client`—enables access to the [managed dltHub Platform](../runtime/overview.md) (login, deploy, run, serve, etc.)
 
 Workspace-level dependencies (destinations like `duckdb`, plus tools like `marimo` or `fastmcp` used by notebooks and MCP jobs) are managed in your workspace's `pyproject.toml`, not via `dlt` extras. Run `dlthub init` (see [below](#enable-workspace-mode))—it scaffolds a `pyproject.toml` you can extend with `uv add <package>`.
 
-### Upgrade existing installation
+## Upgrade existing installation
 
 To upgrade just the `hub` extra without upgrading `dlt` itself run:
 ```sh
@@ -92,16 +72,16 @@ This keeps the current `1.27.0` `dlt` and upgrades `dlthub` and `dlthub-client` 
 
 :::tip
 A particular `dlt` version expects `dlthub` and `dlthub-client` versions in a matching range. For example: `1.27.x` expects
-`0.27.x` of each plugin. This is enforced via dependencies in the `hub` extra and at import time. Installing a plugin directly will not change the
-installed `dlt` version (to prevent unwanted upgrades). For example if you run:
+`0.27.x` of each plugin. This is enforced via dependencies in the `hub` extra and at import time. Installing a plugin directly won't change the
+installed `dlt` version (to prevent unwanted upgrades). For example, if you run:
 ```sh
 uv pip install dlthub
 ```
-and it downloads `0.28.0` of the plugin, `dlt` `1.27.0` will still be installed but it will report a wrong plugin version on import (with instructions
+and it downloads `0.28.0` of the plugin, `dlt` `1.27.0` is still installed but reports a wrong plugin version on import (with instructions
 how to install a compatible plugin version).
 :::
 
-### Enable workspace mode
+## Enable workspace mode
 
 The full dltHub feature surface—profiles, the `dlthub` CLI host, and [managed-platform commands](../runtime/overview.md)—is gated behind **Workspace mode**, signaled by a `.dlt/.workspace` marker file. The simplest way to turn it on is:
 
