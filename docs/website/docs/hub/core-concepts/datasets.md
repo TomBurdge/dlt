@@ -12,7 +12,7 @@ For the Python access surface — `pipeline.dataset()`, `ReadableRelation`, `.df
 
 ## One destination, many datasets
 
-A destination is a physical system (DuckDB, MotherDuck, Snowflake, BigQuery, …). One destination can host any number of datasets, addressed by their `dataset_name`. Two pipelines writing into the same destination but different datasets stay isolated:
+A destination is a physical system (DuckDB, MotherDuck, Snowflake, BigQuery, etc.). One destination can host any number of datasets, addressed by their `dataset_name`. Two pipelines writing into the same destination but different datasets stay isolated:
 
 ```py
 import dlt
